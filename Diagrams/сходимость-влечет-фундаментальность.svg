@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1370" viewBox="0 0 1700 1370" role="img" aria-labelledby="title desc">
+  <title id="title">Сходимость последовательности влечёт её фундаментальность</title>
+  <desc id="desc">Первая импликация теоремы 4 Зорича. Если x_n стремится к A, то для любого epsilon существует N, после которого все члены находятся в epsilon/2 окрестности A. Для любых m,n больше N расстояние между x_m и x_n меньше epsilon. В числовом примере x_n=(-1)^n/n, предел A=0, epsilon=1/4, N=8, x_9=-1/9 слева от A, x_10=1/10 справа.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#26364d"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1976a5"/></marker>
+    <style>
+      text{font-family:Arial,'DejaVu Sans',sans-serif;fill:#17243a}
+      .title{font-size:36px;font-weight:700}.sub{font-size:21px;fill:#52637b}.head{font-size:27px;font-weight:700}
+      .body{font-size:22px}.formula{font-size:29px;font-family:'DejaVu Sans',Arial,sans-serif}.small{font-size:19px;fill:#46566d}.tiny{font-size:17px;fill:#46566d}
+      .card{fill:#fff;stroke:#cbd5e1;stroke-width:2}.axis{stroke:#26364d;stroke-width:4}.tick{stroke:#26364d;stroke-width:3}
+      .blue{fill:#1976a5}.red{fill:#b83f47}.green{fill:#20845b}.muted{fill:#62728a}
+    </style>
+  </defs>
+  <rect width="1700" height="1370" fill="#f4f6f9"/>
+  <text x="60" y="65" class="title">Если последовательность сходится, то она фундаментальна</text>
+  <text x="60" y="105" class="sub">Первая часть теоремы 4 Зорича: оба поздних члена близки к одному пределу A.</text>
+
+  <rect x="55" y="135" width="1590" height="490" rx="20" class="card"/>
+  <text x="90" y="185" class="head">1. Общая логика доказательства</text>
+  <text x="100" y="238" class="body">Пусть xₙ → A. Возьмём произвольное ε &gt; 0.</text>
+  <text x="100" y="285" class="body">По определению предела существует N такое, что для каждого k &gt; N:</text>
+  <text x="130" y="330" class="formula blue">|xₖ−A| &lt; ε/2, то есть A−ε/2 &lt; xₖ &lt; A+ε/2.</text>
+  <text x="100" y="380" class="body">Теперь возьмём любые m,n &gt; N. Оба члена находятся в одной ε/2-окрестности A.</text>
+  <text x="130" y="428" class="formula">|xₘ−xₙ| ≤ |xₘ−A|+|xₙ−A| &lt; ε/2+ε/2 = ε.</text>
+  <rect x="100" y="462" width="1490" height="125" rx="14" fill="#eef5fa" stroke="#b8d4e4" stroke-width="2"/>
+  <text x="130" y="503" class="body"><tspan font-weight="700">Почему это и есть условие Коши?</tspan> ε был произвольным, и после найденного N оценка верна</text>
+  <text x="130" y="541" class="body">для любых m,n &gt; N. Это ровно определение фундаментальной последовательности.</text>
+  <text x="130" y="575" class="small">Важно: точки могут быть по разные стороны от A; расстояние между ними — сумма двух расстояний до A.</text>
+
+  <rect x="55" y="650" width="1590" height="665" rx="20" class="card"/>
+  <text x="90" y="700" class="head">2. Пример: xₙ=(−1)ⁿ/n, предел A=0</text>
+  <text x="100" y="745" class="body">Возьмём ε=1/4. При k&gt;8 имеем |xₖ−0|=1/k&lt;1/8=ε/2, поэтому можно взять N=8.</text>
+  <text x="100" y="788" class="body">Покажем два поздних члена по разные стороны от A: m=9&gt;N, n=10&gt;N.</text>
+
+  <!-- epsilon/2-neighborhood of A: (-1/8,1/8); scale x=850+2600*t -->
+  <rect x="525" y="832" width="650" height="126" rx="16" fill="#e8f2f8" stroke="#1976a5" stroke-width="3"/>
+  <text x="850" y="858" text-anchor="middle" class="small blue" font-weight="700">V_{ε/2}(A)=(−1/8,1/8)</text>
+  <line x1="250" y1="900" x2="1450" y2="900" class="axis" marker-end="url(#arrow)"/>
+  <line x1="525" y1="884" x2="525" y2="916" stroke="#1976a5" stroke-width="3" stroke-dasharray="7 5"/>
+  <line x1="1175" y1="884" x2="1175" y2="916" stroke="#1976a5" stroke-width="3" stroke-dasharray="7 5"/>
+  <line x1="850" y1="865" x2="850" y2="943" stroke="#26364d" stroke-width="4"/>
+  <circle cx="561.1" cy="900" r="12" fill="#b83f47" stroke="white" stroke-width="3"/>
+  <circle cx="850" cy="900" r="12" fill="#26364d" stroke="white" stroke-width="3"/>
+  <circle cx="1110" cy="900" r="12" fill="#20845b" stroke="white" stroke-width="3"/>
+  <text x="561" y="880" text-anchor="middle" class="body red" font-weight="700">xₘ=x₉=−1/9</text>
+  <text x="850" y="980" text-anchor="middle" class="body" font-weight="700">A=0</text>
+  <text x="1110" y="880" text-anchor="middle" class="body green" font-weight="700">xₙ=x₁₀=1/10</text>
+  <text x="525" y="990" text-anchor="middle" class="small blue">A−ε/2=−1/8</text>
+  <text x="1175" y="990" text-anchor="middle" class="small blue">A+ε/2=1/8</text>
+  <text x="561" y="1020" text-anchor="middle" class="tiny red">слева от A</text>
+  <text x="1110" y="1020" text-anchor="middle" class="tiny green">справа от A</text>
+
+  <!-- Distance decomposition shown below the number line. -->
+  <line x1="574" y1="1060" x2="832" y2="1060" stroke="#b83f47" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <line x1="868" y1="1060" x2="1098" y2="1060" stroke="#20845b" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <text x="700" y="1092" text-anchor="middle" class="small red">A−xₘ=1/9&lt;ε/2</text>
+  <text x="987" y="1092" text-anchor="middle" class="small green">xₙ−A=1/10&lt;ε/2</text>
+  <path d="M561 1123 v14 H1110 v−14" fill="none" stroke="#26364d" stroke-width="3"/>
+  <text x="835" y="1174" text-anchor="middle" class="formula">|xₘ−xₙ|=1/9+1/10=19/90&lt;1/4=ε</text>
+  <text x="100" y="1234" class="body">Для произвольных m,n&gt;8 рассуждение такое же: оба члена в (−1/8,1/8), значит расстояние между ними меньше 1/4.</text>
+  <text x="100" y="1275" class="small">Рисунок показывает один пример пары членов; доказательство выше охватывает все пары m,n&gt;N и любое ε&gt;0.</text>
+</svg>

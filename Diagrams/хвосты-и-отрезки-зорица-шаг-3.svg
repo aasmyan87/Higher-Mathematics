@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
+  <title id="title">Теорема 4 Зорича: оставшиеся шаги доказательства критерия Коши</title>
+  <desc id="desc">Обозначения и формулы со страниц 119–120 Зорича: хвостовые грани a_n и b_n, общая точка A отрезков, оценки (1), (2), (3), заключение о пределе.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172435; }
+      .title { font-size: 29px; font-weight: 700; }
+      .formula { font-size: 25px; }
+      .formula-large { font-size: 29px; }
+      .section { font-size: 20px; font-weight: 600; }
+      .label { font-size: 21px; }
+      .small { font-size: 17px; }
+    </style>
+  </defs>
+  <rect width="1280" height="900" rx="22" fill="#fbfcfe"/>
+  <text x="64" y="62" class="title">Теорема 4 (критерий Коши сходимости последовательности)</text>
+
+  <text x="74" y="119" class="formula">aₙ := infₖ&gt;ₙ xₖ, bₙ := supₖ&gt;ₙ xₖ</text>
+  <text x="74" y="161" class="formula">aₙ ≤ aₙ₊₁ ≤ bₙ₊₁ ≤ bₙ</text>
+  <text x="74" y="203" class="formula">[aₙ, bₙ] — последовательность вложенных отрезков</text>
+  <text x="74" y="245" class="formula">A ∈ ⋂ₙ₌₁∞ [aₙ, bₙ]</text>
+
+  <text x="74" y="284" class="section">aₙ ≤ A ≤ bₙ; при k &gt; n: aₙ ≤ xₖ ≤ bₙ</text>
+  <text x="74" y="327" class="formula-large">|A − xₖ| ≤ bₙ − aₙ  (k &gt; n)  (2)</text>
+
+  <!-- Nested interval bounds from (1) and (3); A and x_k are both in [a_n,b_n]. -->
+  <text x="74" y="389" class="formula">x_N − ε/3 &lt; xₖ &lt; x_N + ε/3  (k &gt; N)  (1)</text>
+  <text x="74" y="431" class="small">n &gt; N</text>
+  <text x="74" y="469" class="formula">x_N − ε/3 ≤ aₙ ≤ bₙ ≤ x_N + ε/3</text>
+  <line x1="170" y1="550" x2="1110" y2="550" stroke="#d8e4ef" stroke-width="34" stroke-linecap="butt"/>
+  <line x1="170" y1="550" x2="1110" y2="550" stroke="#43536a" stroke-width="2"/>
+  <circle cx="170" cy="550" r="8" fill="#fbfcfe" stroke="#315fba" stroke-width="4"/>
+  <circle cx="1110" cy="550" r="8" fill="#fbfcfe" stroke="#315fba" stroke-width="4"/>
+  <text x="170" y="512" text-anchor="middle" class="label" font-style="italic">x_N − ε/3</text>
+  <text x="1110" y="512" text-anchor="middle" class="label" font-style="italic">x_N + ε/3</text>
+
+  <line x1="320" y1="550" x2="960" y2="550" stroke="#9fc8bb" stroke-width="26" stroke-linecap="butt"/>
+  <line x1="320" y1="550" x2="960" y2="550" stroke="#087e68" stroke-width="3"/>
+  <line x1="320" y1="531" x2="320" y2="569" stroke="#087e68" stroke-width="5"/>
+  <line x1="960" y1="531" x2="960" y2="569" stroke="#087e68" stroke-width="5"/>
+  <circle cx="515" cy="550" r="9" fill="#7b3fb3" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="640" cy="550" r="9" fill="#b05b18" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="765" cy="550" r="9" fill="#315fba" stroke="#ffffff" stroke-width="3"/>
+  <line x1="515" y1="539" x2="515" y2="520" stroke="#7b3fb3" stroke-width="2"/>
+  <line x1="640" y1="539" x2="640" y2="520" stroke="#b05b18" stroke-width="2"/>
+  <line x1="765" y1="539" x2="765" y2="520" stroke="#315fba" stroke-width="2"/>
+  <text x="515" y="512" text-anchor="middle" class="label" font-style="italic">A</text>
+  <text x="640" y="512" text-anchor="middle" class="label" font-style="italic">x_N</text>
+  <text x="765" y="512" text-anchor="middle" class="label" font-style="italic">xₖ</text>
+  <text x="320" y="614" text-anchor="middle" class="label" font-style="italic">aₙ</text>
+  <text x="960" y="614" text-anchor="middle" class="label" font-style="italic">bₙ</text>
+
+  <text x="74" y="657" class="formula">bₙ − aₙ ≤ 2ε/3 &lt; ε  (3)</text>
+  <text x="74" y="711" class="formula">|A − xₖ| &lt; ε  (k &gt; N)</text>
+  <text x="74" y="773" class="formula-large">limₖ→∞ xₖ = A</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1960" viewBox="0 0 1500 1960" role="img" aria-labelledby="title desc">
+  <title id="title">Лемма Больцано—Вейерштрасса: доказательство Зорича</title>
+  <desc id="desc">Ограниченная последовательность имеет сходящуюся подпоследовательность. Доказательство разбито по конечности множества значений: конечное множество даёт постоянно повторяющийся член; бесконечное ограниченное множество имеет предельную точку, к которой выбирают подпоследовательность с возрастающими индексами.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#40566f"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1769aa"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+      .title { font-size: 35px; font-weight: 700; }
+      .subtitle { font-size: 21px; fill: #4b5563; }
+      .h { font-size: 25px; font-weight: 700; }
+      .body { font-size: 20px; }
+      .small { font-size: 17px; }
+      .math { font-family: "Cambria Math", "Times New Roman", serif; font-size: 23px; }
+      .panel { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .soft { fill: #f8fafc; stroke: #d8e1eb; stroke-width: 1.5; }
+      .blue { fill: #1769aa; }
+      .red { fill: #b44343; }
+      .green { fill: #18794e; }
+      .muted { fill: #64748b; }
+      .axis { stroke: #475569; stroke-width: 2.5; }
+      .guide { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6 6; }
+      .selected { fill: #1769aa; stroke: #fff; stroke-width: 2; }
+      .dot { fill: #64748b; }
+    </style>
+  </defs>
+  <rect width="1500" height="1960" fill="#f3f6fa"/>
+  <text x="70" y="65" class="title">Лемма Больцано—Вейерштрасса</text>
+  <text x="70" y="102" class="subtitle">Зорич, т. 1, гл. III, § 1, подраздел d, лемма 1, с. 125</text>
+
+  <rect x="60" y="130" width="1380" height="170" rx="18" fill="#eaf2fb" stroke="#8db4dc" stroke-width="2"/>
+  <text x="90" y="174" class="h">Утверждение</text>
+  <text x="90" y="211" class="math">Каждая ограниченная последовательность действительных чисел {xₙ}</text>
+  <text x="90" y="245" class="math">содержит сходящуюся подпоследовательность.</text>
+  <text x="90" y="279" class="small">Пусть a ≤ xₙ ≤ b для всех n. Множество значений E = {xₙ : n ∈ ℕ} ограничено и лежит в [a,b].</text>
+
+  <path d="M750 301 L750 331 M750 331 L375 331 L375 354 M750 331 L1125 331 L1125 354" fill="none" stroke="#40566f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="685" y="326" class="small muted">разбор двух случаев</text>
+
+  <!-- finite range -->
+  <rect x="60" y="365" width="665" height="700" rx="18" class="panel"/>
+  <text x="90" y="408" class="h">1. Множество значений E конечно</text>
+  <text x="90" y="444" class="body">Хотя значений конечное число, индексов бесконечно много.</text>
+  <text x="90" y="478" class="body">Значит, некоторое значение c повторяется бесконечно часто.</text>
+
+  <text x="100" y="528" class="small muted">Значения последовательности на отрезке [a,b]</text>
+  <line x1="120" y1="570" x2="665" y2="570" class="axis" marker-end="url(#arrow)"/>
+  <line x1="145" y1="559" x2="145" y2="581" class="axis"/><line x1="635" y1="559" x2="635" y2="581" class="axis"/>
+  <text x="134" y="602" class="small">a</text><text x="625" y="602" class="small">b</text>
+  <circle cx="240" cy="570" r="8" class="dot"/><circle cx="385" cy="570" r="11" class="selected"/><circle cx="550" cy="570" r="8" class="dot"/>
+  <text x="228" y="548" class="small">c₁</text><text x="373" y="548" class="small blue">c</text><text x="538" y="548" class="small">c₂</text>
+  <text x="102" y="646" class="math">n₁ &lt; n₂ &lt; n₃ &lt; ⋯,  xₙ₁ = xₙ₂ = xₙ₃ = ⋯ = c</text>
+  <path d="M155 688 L645 688" stroke="#1769aa" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <circle cx="205" cy="688" r="7" class="selected"/><circle cx="350" cy="688" r="7" class="selected"/><circle cx="495" cy="688" r="7" class="selected"/><circle cx="615" cy="688" r="7" class="selected"/>
+  <text x="185" y="719" class="small">n₁</text><text x="330" y="719" class="small">n₂</text><text x="475" y="719" class="small">n₃</text><text x="596" y="719" class="small">⋯</text>
+  <text x="103" y="755" class="body">Выбранные члены постоянны, поэтому xₙₖ → c.</text>
+
+  <rect x="90" y="790" width="605" height="235" rx="14" class="soft"/>
+  <text x="115" y="829" class="h" style="font-size:21px">Иллюстрация конечного случая</text>
+  <text x="115" y="864" class="math">xₙ = (−1)ⁿ,  E = {−1, 1}; выбираем nₖ = 2k.</text>
+  <line x1="155" y1="916" x2="635" y2="916" class="axis" marker-end="url(#arrow)"/>
+  <line x1="205" y1="906" x2="205" y2="926" class="axis"/><line x1="585" y1="906" x2="585" y2="926" class="axis"/>
+  <text x="195" y="950" class="small">−1</text><text x="580" y="950" class="small">1</text>
+  <circle cx="205" cy="916" r="8" class="dot"/><circle cx="585" cy="916" r="12" class="selected"/>
+  <text x="118" y="989" class="math blue">x₂ = x₄ = x₆ = ⋯ = 1  →  1</text>
+
+  <!-- infinite range -->
+  <rect x="775" y="365" width="665" height="700" rx="18" class="panel"/>
+  <text x="805" y="408" class="h">2. Множество значений E бесконечно</text>
+  <text x="805" y="444" class="body">Оно ограничено; по принципу Больцано—Вейерштрасса</text>
+  <text x="805" y="474" class="body">у E есть предельная точка x*. Она может не принадлежать E.</text>
+
+  <text x="815" y="521" class="small muted">Окрестности предельной точки всё уже</text>
+  <line x1="835" y1="575" x2="1380" y2="575" class="axis" marker-end="url(#arrow)"/>
+  <line x1="865" y1="564" x2="865" y2="586" class="axis"/><line x1="1350" y1="564" x2="1350" y2="586" class="axis"/>
+  <text x="852" y="606" class="small">a</text><text x="1340" y="606" class="small">b</text>
+  <line x1="1105" y1="542" x2="1105" y2="624" stroke="#b44343" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="1082" y="638" class="small red">x*</text>
+  <circle cx="935" cy="575" r="5" class="dot"/><circle cx="1020" cy="575" r="5" class="dot"/><circle cx="1074" cy="575" r="6" class="selected"/><circle cx="1120" cy="575" r="6" class="selected"/><circle cx="1150" cy="575" r="6" class="selected"/><circle cx="1230" cy="575" r="5" class="dot"/><circle cx="1290" cy="575" r="5" class="dot"/>
+  <path d="M1045 548 Q1105 520 1165 548" fill="none" stroke="#e5a23b" stroke-width="2.5"/>
+  <path d="M1073 536 Q1105 523 1137 536" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <path d="M1092 527 Q1105 522 1118 527" fill="none" stroke="#b44343" stroke-width="2.5"/>
+  <text x="1018" y="668" class="small">радиусы 1, 1/2, 1/3, …</text>
+
+  <text x="810" y="711" class="body">Строим индексы по очереди:</text>
+  <text x="830" y="747" class="math">|xₙ₁ − x*| &lt; 1</text>
+  <text x="830" y="780" class="math">nₖ₊₁ &gt; nₖ,   |xₙₖ₊₁ − x*| &lt; 1/(k+1)</text>
+  <path d="M840 810 L1370 810" stroke="#1769aa" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <circle cx="890" cy="810" r="7" class="selected"/><circle cx="1015" cy="810" r="7" class="selected"/><circle cx="1145" cy="810" r="7" class="selected"/><circle cx="1270" cy="810" r="7" class="selected"/>
+  <text x="872" y="840" class="small">n₁</text><text x="997" y="840" class="small">n₂</text><text x="1127" y="840" class="small">n₃</text><text x="1252" y="840" class="small">n₄</text>
+  <text x="810" y="878" class="body">Предельная точка даёт значения E сколь угодно близко к x*;</text>
+  <text x="810" y="908" class="body">исключив первые nₖ индексов, выбираем следующий nₖ₊₁.</text>
+  <text x="810" y="949" class="math blue">|xₙₖ − x*| &lt; 1/k  →  0,  значит  xₙₖ → x*.</text>
+
+  <rect x="805" y="974" width="605" height="71" rx="12" class="soft"/>
+  <text x="825" y="1004" class="small">Иллюстрация: xₙ=1/n ⊂ [0,1], x*=0; nₖ=2ᵏ.</text>
+  <text x="825" y="1031" class="small blue">1/2, 1/4, 1/8, 1/16, … → 0;  2⁻ᵏ &lt; 1/k.</text>
+
+  <!-- proof skeleton -->
+  <rect x="60" y="1090" width="1380" height="410" rx="18" fill="#fff" stroke="#aab8c7" stroke-width="2"/>
+  <text x="90" y="1137" class="h">Почему построенная подпоследовательность сходится</text>
+  <rect x="100" y="1170" width="1300" height="112" rx="14" fill="#f8fafc" stroke="#d8e1eb" stroke-width="1.5"/>
+  <text x="130" y="1210" class="math">n₁ &lt; n₂ &lt; n₃ &lt; ⋯</text>
+  <text x="130" y="1252" class="body">Индексы строго возрастают, поэтому выбранные члены идут в исходном порядке.</text>
+  <rect x="100" y="1300" width="1300" height="145" rx="14" fill="#eef6ff" stroke="#b8d4ef" stroke-width="1.5"/>
+  <text x="130" y="1345" class="math">для каждого k:  |xₙₖ − x*| &lt; 1/k</text>
+  <text x="130" y="1384" class="body">Так как 1/k → 0, расстояние выбранного члена до x* стремится к нулю.</text>
+  <text x="130" y="1424" class="math blue">Следовательно, подпоследовательность {xₙₖ} сходится к x*.</text>
+
+  <rect x="60" y="1520" width="1380" height="245" rx="18" fill="#fff8e8" stroke="#e8c979" stroke-width="2"/>
+  <text x="90" y="1567" class="h">Структура доказательства</text>
+  <text x="100" y="1610" class="body">1. Разбиваем доказательство на случаи: E конечно или бесконечно.</text>
+  <text x="100" y="1648" class="body">2. Конечный случай: принцип Дирихле даёт одно значение с бесконечным числом появлений.</text>
+  <text x="100" y="1686" class="body">3. Бесконечный случай: предельная точка E позволяет построить индексы и оценку 1/k.</text>
+  <text x="100" y="1734" class="small muted">Чертёж следует доказательству Зорича; конкретные последовательности в карточках только иллюстрируют два случая.</text>
+
+  <text x="70" y="1822" class="small muted">Обозначения: E — множество значений последовательности; x* — предельная точка E; nₖ — строго возрастающие индексы.</text>
+  <text x="70" y="1854" class="small muted">Важно: лемма утверждает существование сходящейся подпоследовательности, не сходимость всей {xₙ}.</text>
+  <text x="70" y="1905" class="small muted">Источник: В. А. Зорич, «Математический анализ», т. 1, гл. III, § 1, подраздел d, лемма 1, с. 125.</text>
+</svg>

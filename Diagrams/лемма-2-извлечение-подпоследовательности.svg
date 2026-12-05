@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1980" viewBox="0 0 1500 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Лемма 2: извлечение сходящейся или уходящей на бесконечность подпоследовательности</title>
+  <desc id="desc">По доказательству Зорича, том 1, страница 126. Для ограниченной последовательности применяется лемма Больцано—Вейерштрасса. Для неограниченной последовательно выбирают возрастающие индексы n_k так, чтобы модуль выбранного члена превышал k. Конкретные примеры показывают оба случая и смысл бесконечного предела по модулю.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#40566f"/></marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1769aa"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+      .title { font-size: 35px; font-weight: 700; }
+      .subtitle { font-size: 21px; fill: #526174; }
+      .head { font-size: 25px; font-weight: 700; }
+      .body { font-size: 20px; }
+      .small { font-size: 17px; }
+      .math { font-family: "Cambria Math", "Times New Roman", serif; font-size: 24px; }
+      .panel { fill: #fff; stroke: #c7d2df; stroke-width: 2; }
+      .soft { fill: #f7f9fc; stroke: #d8e1eb; stroke-width: 1.5; }
+      .blue { fill: #1769aa; }
+      .red { fill: #b44343; }
+      .green { fill: #18794e; }
+      .muted { fill: #64748b; }
+      .axis { stroke: #475569; stroke-width: 2.5; }
+      .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6 6; }
+      .chosen { fill: #1769aa; stroke: #fff; stroke-width: 2; }
+      .ordinary { fill: #8492a6; }
+    </style>
+  </defs>
+  <rect width="1500" height="1980" fill="#f3f6fa"/>
+  <text x="70" y="65" class="title">Как извлечь подпоследовательность, уходящую на бесконечность?</text>
+  <text x="70" y="103" class="subtitle">Лемма 2 в пункте d: Зорич, т. 1, гл. III, § 1, с. 126</text>
+
+  <rect x="60" y="130" width="1380" height="175" rx="18" fill="#eaf2fb" stroke="#8db4dc" stroke-width="2"/>
+  <text x="90" y="173" class="head">Лемма Зорича</text>
+  <text x="90" y="212" class="math">Из любой последовательности действительных чисел {xₙ} можно извлечь</text>
+  <text x="90" y="247" class="math">сходящуюся подпоследовательность или подпоследовательность, стремящуюся к бесконечности.</text>
+  <text x="90" y="281" class="small">Разбираем два случая: исходная последовательность ограничена или не ограничена.</text>
+
+  <rect x="60" y="330" width="1380" height="185" rx="18" fill="#fff8e8" stroke="#e6c66e" stroke-width="2"/>
+  <text x="90" y="372" class="head">Что здесь значит «стремится к бесконечности»</text>
+  <text x="90" y="411" class="math">Для любого c ∈ ℝ найдётся N: при всех k &gt; N выполнено c &lt; |xₙₖ|.</text>
+  <text x="90" y="447" class="body">То есть модуль членов становится больше любого заданного числа; сами члены могут быть</text>
+  <text x="90" y="477" class="body">то положительными, то отрицательными. Это не обязательно xₙₖ → +∞ или xₙₖ → −∞.</text>
+
+  <path d="M750 516 L750 544 M750 544 L385 544 L385 563 M750 544 L1115 544 L1115 563" fill="none" stroke="#40566f" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- bounded case -->
+  <rect x="60" y="570" width="665" height="700" rx="18" class="panel"/>
+  <text x="90" y="613" class="head">Случай 1. Последовательность ограничена</text>
+  <text x="90" y="651" class="math">Есть M &gt; 0 такое, что |xₙ| ≤ M для всех n.</text>
+  <text x="90" y="687" class="body">Применяем лемму 1 Больцано—Вейерштрасса:</text>
+  <text x="90" y="718" class="body">находим сходящуюся подпоследовательность.</text>
+  <text x="100" y="761" class="small muted">Все члены лежат в ограниченном отрезке [−M,M]</text>
+  <line x1="130" y1="815" x2="655" y2="815" class="axis" marker-end="url(#arrow)"/>
+  <line x1="165" y1="803" x2="165" y2="827" class="axis"/><line x1="620" y1="803" x2="620" y2="827" class="axis"/>
+  <text x="145" y="850" class="small">−M</text><text x="612" y="850" class="small">M</text>
+  <line x1="390" y1="775" x2="390" y2="871" stroke="#b44343" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="378" y="891" class="small red">A</text>
+  <circle cx="205" cy="815" r="6" class="ordinary"/><circle cx="300" cy="815" r="6" class="ordinary"/>
+  <circle cx="360" cy="815" r="7" class="chosen"/><circle cx="381" cy="815" r="7" class="chosen"/><circle cx="398" cy="815" r="7" class="chosen"/><circle cx="410" cy="815" r="7" class="chosen"/>
+  <circle cx="505" cy="815" r="6" class="ordinary"/><circle cx="570" cy="815" r="6" class="ordinary"/>
+  <text x="100" y="932" class="math blue">xₙₖ → A</text>
+  <text x="225" y="932" class="small">для некоторого n₁ &lt; n₂ &lt; ⋯</text>
+  <rect x="90" y="972" width="605" height="265" rx="14" class="soft"/>
+  <text x="115" y="1012" class="head" style="font-size:21px">Пример</text>
+  <text x="115" y="1048" class="math">xₙ = (−1)ⁿ. Возьмём nₖ = 2k.</text>
+  <line x1="160" y1="1101" x2="635" y2="1101" class="axis" marker-end="url(#arrow)"/>
+  <line x1="205" y1="1089" x2="205" y2="1113" class="axis"/><line x1="585" y1="1089" x2="585" y2="1113" class="axis"/>
+  <text x="196" y="1138" class="small">−1</text><text x="580" y="1138" class="small">1</text>
+  <circle cx="205" cy="1101" r="7" class="ordinary"/><circle cx="585" cy="1101" r="11" class="chosen"/>
+  <text x="115" y="1184" class="math blue">x₂ = x₄ = x₆ = ⋯ = 1, значит x₂ₖ → 1.</text>
+
+  <!-- unbounded case -->
+  <rect x="775" y="570" width="665" height="700" rx="18" class="panel"/>
+  <text x="805" y="613" class="head">Случай 2. Последовательность не ограничена</text>
+  <text x="805" y="651" class="body">Нужно выбирать члены всё дальше по списку</text>
+  <text x="805" y="681" class="body">и с всё большим модулем.</text>
+  <rect x="805" y="706" width="605" height="186" rx="14" class="soft"/>
+  <text x="830" y="744" class="small muted">Почему следующий индекс можно взять больше nₖ?</text>
+  <text x="830" y="779" class="body">В первых nₖ местах только конечное число членов,</text>
+  <text x="830" y="809" class="body">их модули ограничены. Поэтому хвост после nₖ</text>
+  <text x="830" y="839" class="body">тоже не ограничен — иначе вся последовательность</text>
+  <text x="830" y="869" class="body">была бы ограничена.</text>
+
+  <text x="810" y="934" class="small muted">Повторяем выбор: сначала |xₙ₁| &gt; 1, затем после nₖ</text>
+  <text x="810" y="967" class="math">берём nₖ₊₁ &gt; nₖ так, чтобы |xₙₖ₊₁| &gt; k+1.</text>
+  <line x1="840" y1="1014" x2="1370" y2="1014" class="axis" marker-end="url(#blueArrow)"/>
+  <circle cx="900" cy="1014" r="8" class="chosen"/><circle cx="1035" cy="1014" r="8" class="chosen"/><circle cx="1170" cy="1014" r="8" class="chosen"/><circle cx="1305" cy="1014" r="8" class="chosen"/>
+  <text x="882" y="1044" class="small">n₁</text><text x="1017" y="1044" class="small">n₂</text><text x="1152" y="1044" class="small">n₃</text><text x="1287" y="1044" class="small">n₄</text>
+  <text x="810" y="1080" class="math blue">n₁ &lt; n₂ &lt; n₃ &lt; ⋯,  |xₙₖ| &gt; k.</text>
+  <text x="810" y="1120" class="body">Итак, модуль выбранного члена превосходит номер k.</text>
+  <text x="810" y="1154" class="body">Когда k растёт, |xₙₖ| превышает любой порог c.</text>
+  <text x="810" y="1198" class="math blue">По определению Зорича: xₙₖ → ∞.</text>
+  <text x="810" y="1238" class="small red">Знак xₙₖ может меняться; растёт именно |xₙₖ|.</text>
+
+  <!-- Zorich's example -->
+  <rect x="60" y="1310" width="1380" height="475" rx="18" fill="#fff" stroke="#aab8c7" stroke-width="2"/>
+  <text x="90" y="1355" class="head">Зоричев пример рядом с леммой показывает, зачем нужна подпоследовательность</text>
+  <text x="95" y="1400" class="math">xₙ = n^((−1)ⁿ)</text>
+  <text x="95" y="1444" class="body">Нечётные n:</text>
+  <text x="235" y="1444" class="math">x₂ₖ₋₁ = 1/(2k−1) → 0</text>
+  <text x="740" y="1444" class="body">Чётные n:</text>
+  <text x="875" y="1444" class="math blue">x₂ₖ = 2k → +∞</text>
+  <text x="95" y="1494" class="small muted">Первые значения исходной последовательности:</text>
+  <text x="95" y="1532" class="math">n:     1       2       3       4       5       6       7       8</text>
+  <text x="95" y="1570" class="math">xₙ:    1       2      1/3      4      1/5      6      1/7      8</text>
+  <line x1="105" y1="1603" x2="1365" y2="1603" class="dash"/>
+  <text x="95" y="1648" class="body">Исходная последовательность не стремится к бесконечности: нечётные члены близки к нулю.</text>
+  <text x="95" y="1685" class="body">Но выбор чётных индексов даёт подпоследовательность, растущую к +∞.</text>
+  <text x="95" y="1738" class="math blue">Здесь nₖ = 2k и |xₙₖ| = 2k &gt; k — конкретная реализация выбора из доказательства.</text>
+
+  <text x="70" y="1840" class="small muted">Идея выбора: не искать «особую формулу» для nₖ. На каждом шаге взять следующий индекс, где модуль члена больше очередного порога.</text>
+  <text x="70" y="1873" class="small muted">Источник: В. А. Зорич, «Математический анализ», т. 1, гл. III, § 1, пункт d, лемма 2, с. 126.</text>
+  <text x="70" y="1915" class="small muted">Лемма гарантирует одну из двух альтернатив; она не утверждает, что вся исходная последовательность сходится или уходит на бесконечность.</text>
+</svg>

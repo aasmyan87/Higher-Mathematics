@@ -18,6 +18,15 @@ pnpm --dir tools/pdf install
 node tools/pdf/search.mjs "Books/Zorich MatAnaliz 1.pdf" "Архимеда"
 ```
 
+Для частых слов ограничивай число результатов и диапазон PDF-страниц. По умолчанию показываются первые 20 страниц с совпадениями; `--limit all` отключает ограничение. Диапазон задаётся включительно:
+
+```
+node tools/pdf/search.mjs "Books/Shibinskiy_-_Primery_i_kontrprimery_v_kurse_matematicheskogo_analiza.pdf" "последовательность" --pages 4-8 --limit 8
+node tools/pdf/search.mjs "Books/Shibinskiy_-_Primery_i_kontrprimery_v_kurse_matematicheskogo_analiza.pdf" --page 544
+```
+
+В этой книге PDF-страница 544 содержит указатель избранных примеров и контрпримеров (печатная с. 533). Указатель обычно быстрее, чем поиск по частому общему слову.
+
 Показать текст страницы целиком (нумерация PDF-страниц):
 
 ```

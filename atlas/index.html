@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101917">
+  <title>Атлас обучения — высшая математика</title>
+  <style>
+    :root {
+      --night: #101917;
+      --night-2: #17231f;
+      --panel: #1a2924;
+      --paper: #f1eedf;
+      --soft: #b1bdb4;
+      --faint: #718078;
+      --line: #34453d;
+      --mint: #9ce1bd;
+      --gold: #f1c878;
+      --coral: #fa9778;
+      --blue: #8ac6de;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--night); color: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    body::before {
+      position: fixed; z-index: -1; inset: 0; content: ""; pointer-events: none;
+      background: radial-gradient(ellipse at 74% 8%, #2b42343b, transparent 42%), radial-gradient(ellipse at 10% 52%, #3050521f, transparent 39%);
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:hover { color: white; }
+    button, input { font: inherit; }
+    .wrap { width: min(1280px, calc(100% - 56px)); margin: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--soft); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--paper); font-weight: 750; }
+    .brand-mark { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid var(--mint); border-radius: 50%; color: var(--mint); font: 14px Georgia, serif; }
+    .top-links { display: flex; gap: 24px; }
+    .top-links a { color: var(--soft); text-decoration: none; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, .82fr); align-items: center; gap: 42px; min-height: 610px; padding: 62px 0 76px; }
+    .eyebrow { color: var(--mint); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin: 20px 0 23px; font: 500 clamp(3.6rem, 8.4vw, 7.7rem)/.9 Georgia, "Times New Roman", serif; letter-spacing: -.065em; }
+    h1 em { color: var(--mint); font-weight: 400; }
+    .hero-copy { max-width: 600px; color: var(--soft); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+    .hero-foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 32px; }
+    .primary-link { display: inline-flex; gap: 12px; align-items: center; padding: 13px 17px; border: 1px solid #6da78c; border-radius: 999px; background: #9ce1bd12; color: var(--mint); text-decoration: none; transition: background .2s, transform .2s; }
+    .primary-link:hover { transform: translateY(-2px); background: #9ce1bd21; }
+    .tiny-note { color: var(--faint); font-size: .82rem; }
+    .hero-art { position: relative; display: grid; min-height: 410px; place-items: center; overflow: hidden; }
+    .hero-art::before, .hero-art::after { position: absolute; content: ""; border: 1px solid #73918435; border-radius: 50%; transform: rotate(-27deg); }
+    .hero-art::before { width: 92%; height: 58%; }
+    .hero-art::after { width: 72%; height: 90%; transform: rotate(32deg); }
+    .hero-art svg { position: relative; z-index: 1; width: 100%; overflow: visible; }
+    .orbit { fill: none; stroke: #6682745c; stroke-width: 1; stroke-dasharray: 2 8; }
+    .orbit-dot { fill: var(--mint); filter: drop-shadow(0 0 12px #9ce1bd); }
+    .orbit-dot.gold { fill: var(--gold); filter: drop-shadow(0 0 12px #f1c878); }
+    .orbit-dot.coral { fill: var(--coral); filter: drop-shadow(0 0 12px #fa9778); }
+    .hero-equation { fill: var(--paper); font: 23px Georgia, serif; }
+    .hero-label { fill: #9aa99e; font: 10px ui-sans-serif, system-ui, sans-serif; letter-spacing: 2px; }
+    .section { padding: 77px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: start; margin-bottom: 30px; }
+    .number { padding-top: 10px; color: var(--mint); font-size: .72rem; letter-spacing: .15em; }
+    h2 { margin-bottom: 13px; font: 500 clamp(2.2rem, 5vw, 4rem)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .section-lede { max-width: 670px; margin-bottom: 0; color: var(--soft); }
+    .atlas-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(295px, .75fr); gap: 18px; align-items: stretch; }
+    .map-frame, .inspector { border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, #18251f, #14201c); }
+    .map-frame { position: relative; min-height: 480px; overflow: hidden; }
+    .map-frame::before { position: absolute; inset: 0; content: ""; opacity: .28; background-image: radial-gradient(#89a394 0.7px, transparent 0.7px); background-size: 19px 19px; mask-image: linear-gradient(125deg, black, transparent 82%); }
+    .map-hint { position: absolute; z-index: 2; top: 18px; left: 22px; color: var(--faint); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+    .constellation { position: relative; z-index: 1; display: block; width: 100%; min-height: 480px; }
+    .route { fill: none; stroke: #53675d; stroke-width: 1.5; stroke-dasharray: 4 8; opacity: .72; }
+    .route.glow { stroke: #80c5a0; stroke-width: 2; opacity: .35; filter: drop-shadow(0 0 5px #9ce1bd); }
+    .node { cursor: pointer; outline: none; }
+    .node-ring { fill: #1b2b25; stroke: #62796b; stroke-width: 1.5; transition: stroke .18s, fill .18s, r .18s; }
+    .node-core { fill: #9baea0; transition: fill .18s; }
+    .node-label { fill: #d7dfd7; font: 12px ui-sans-serif, system-ui, sans-serif; pointer-events: none; }
+    .node-caption { fill: #82938a; font: 9px ui-sans-serif, system-ui, sans-serif; letter-spacing: 1px; pointer-events: none; }
+    .node:hover .node-ring, .node:focus .node-ring { fill: #284236; stroke: var(--mint); stroke-width: 2; }
+    .node:hover .node-core, .node:focus .node-core { fill: var(--mint); }
+    .node.selected .node-ring { fill: #294333; stroke: var(--gold); stroke-width: 2.4; filter: drop-shadow(0 0 8px #f1c87866); }
+    .node.selected .node-core { fill: var(--gold); }
+    .node.current .node-ring { stroke: var(--coral); }
+    .node.current .node-core { fill: var(--coral); }
+    .inspector { position: relative; display: flex; flex-direction: column; padding: 27px; }
+    .inspector-kicker { color: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .inspector h3 { margin: 17px 0 10px; font: 500 2.15rem/1.05 Georgia, serif; }
+    .inspector p { color: var(--soft); font-size: .92rem; }
+    .status { align-self: flex-start; margin: 4px 0 17px; padding: 6px 10px; border: 1px solid #64816f; border-radius: 999px; color: var(--mint); font-size: .72rem; }
+    .inspector-links { display: grid; gap: 8px; margin-top: auto; padding-top: 20px; }
+    .inspector-links a { padding: 11px 0; border-top: 1px solid var(--line); font-size: .82rem; text-decoration: none; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; color: var(--faint); font-size: .73rem; }
+    .legend-item { display: inline-flex; gap: 7px; align-items: center; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+    .legend-dot.active { background: var(--coral); }
+    .legend-line { width: 18px; height: 1px; background: #71877b; }
+    .case-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 20px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(140deg, #1b2a24, #15211d); }
+    .case-visual { position: relative; min-height: 380px; overflow: hidden; border-radius: 13px; background: #101916; }
+    .case-visual::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(180deg, transparent 62%, #101916b3); }
+    .case-visual svg { display: block; width: 100%; height: 100%; min-height: 380px; }
+    .chart-grid { stroke: #2a3b33; stroke-width: 1; }
+    .chart-axis { stroke: #809187; stroke-width: 1.1; }
+    .chart-tick { fill: #829189; font: 10px ui-sans-serif, system-ui, sans-serif; }
+    .odd-point { fill: var(--blue); opacity: .8; }
+    .even-point { fill: var(--mint); opacity: .28; }
+    .even-point.selected { fill: var(--gold); opacity: 1; filter: drop-shadow(0 0 7px #f1c878); }
+    .select-ring { fill: none; stroke: var(--gold); stroke-width: 1.5; opacity: .95; }
+    .chart-caption { position: absolute; z-index: 1; right: 18px; bottom: 15px; left: 18px; display: flex; justify-content: space-between; color: #b1bdb4; font-size: .72rem; }
+    .case-copy { display: flex; flex-direction: column; justify-content: center; padding: 22px; }
+    .case-copy h3 { margin: 13px 0; font: 500 clamp(1.8rem, 3vw, 2.7rem)/1.04 Georgia, serif; }
+    .case-copy p { color: var(--soft); font-size: .92rem; }
+    .formula-block { margin: 15px 0; padding: 16px; border-left: 2px solid var(--gold); background: #0d1512a3; color: var(--paper); font: 1.15rem/1.8 Georgia, serif; }
+    .k-control { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; margin-top: 15px; }
+    .k-control label { color: var(--soft); font-size: .8rem; }
+    .k-control output { color: var(--gold); font-variant-numeric: tabular-nums; }
+    .k-control input { grid-column: 1 / -1; width: 100%; accent-color: var(--gold); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 24px; border: 1px solid var(--line); border-radius: 17px; overflow: hidden; }
+    .step { position: relative; min-height: 205px; padding: 24px; background: #17231f; }
+    .step + .step { border-left: 1px solid var(--line); }
+    .step-no { color: var(--gold); font-size: .7rem; letter-spacing: .14em; }
+    .step h3 { margin: 22px 0 9px; font: 500 1.4rem Georgia, serif; }
+    .step p { margin: 0; color: var(--soft); font-size: .84rem; }
+    .step-link { display: block; margin-top: 12px; font-size: .78rem; }
+    .closing { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; align-items: center; }
+    .closing-art { position: relative; min-height: 250px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50% 45% 52% 43%; background: radial-gradient(circle, #243c30 0, #17231f 55%, transparent 70%); }
+    .closing-art span { color: var(--mint); font: clamp(3rem, 8vw, 6rem) Georgia, serif; }
+    .closing-art i { position: absolute; width: 75%; height: 45%; border: 1px solid #81a18e70; border-radius: 50%; transform: rotate(-24deg); }
+    .closing-art i:nth-child(2) { transform: rotate(51deg); }
+    .closing-art i:nth-child(3) { width: 42%; height: 90%; transform: rotate(77deg); }
+    .closing-copy p { max-width: 720px; color: var(--soft); }
+    .closing-copy blockquote { margin: 21px 0 0; padding-left: 18px; border-left: 2px solid var(--mint); color: var(--paper); font: 1.25rem/1.4 Georgia, serif; }
+    footer { margin-top: 40px; padding: 25px 0 38px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--faint); font-size: .76rem; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 5px; padding-top: 85px; }
+      .hero-art { min-height: 340px; }
+      .atlas-layout { grid-template-columns: 1fr; }
+      .inspector { min-height: 270px; }
+      .case-card { grid-template-columns: 1fr; }
+      .case-copy { padding: 14px 8px 8px; }
+      .closing { grid-template-columns: .7fr 1.3fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 30px, 520px); }
+      .topbar { align-items: flex-start; }
+      .top-links { gap: 12px; font-size: .65rem; }
+      .top-links a:nth-child(2) { display: none; }
+      .hero { min-height: auto; padding: 74px 0 52px; }
+      h1 { font-size: clamp(3.4rem, 18vw, 5.8rem); }
+      .hero-art { min-height: 280px; }
+      .section { padding: 58px 0; }
+      .section-heading { grid-template-columns: 1fr; gap: 8px; }
+      .map-frame { min-height: 365px; }
+      .constellation { min-height: 365px; }
+      .constellation text.node-label { font-size: 15px; }
+      .constellation text.node-caption { font-size: 11px; }
+      .case-visual, .case-visual svg { min-height: 300px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step { min-height: 190px; padding: 18px; }
+      .step:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .step:nth-child(4) { border-top: 1px solid var(--line); }
+      .closing { grid-template-columns: 1fr; }
+      .closing-art { min-height: 190px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <div class="brand"><span class="brand-mark">∑</span><span>Атлас обучения</span></div>
+    <nav class="top-links" aria-label="Разделы страницы">
+      <a href="#map">Карта</a><a href="#episode">Эпизод</a><a href="#method">Как мы работаем</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Высшая математика · совместное исследование</div>
+        <h1>Идеи<br>связываются<br>в <em>карту.</em></h1>
+        <p class="hero-copy">Не каталог тем, а маршрут вопросов: от непонятного шага в книге — к определению, доказательству, чертежу и новой связи.</p>
+        <div class="hero-foot"><a class="primary-link" href="#map">Войти в атлас <span aria-hidden="true">↘</span></a><span class="tiny-note">Выбери узел. Затем проследи один разбор.</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 400">
+          <ellipse class="orbit" cx="260" cy="200" rx="205" ry="75" transform="rotate(-29 260 200)"/>
+          <ellipse class="orbit" cx="260" cy="200" rx="180" ry="128" transform="rotate(31 260 200)"/>
+          <ellipse class="orbit" cx="260" cy="200" rx="110" ry="190" transform="rotate(68 260 200)"/>
+          <circle cx="260" cy="200" r="65" fill="#1b3027" stroke="#476b57"/>
+          <text class="hero-equation" x="260" y="195" text-anchor="middle">xₙ → A</text>
+          <text class="hero-label" x="260" y="219" text-anchor="middle">ВОПРОС · ДОКАЗАТЕЛЬСТВО</text>
+          <circle class="orbit-dot gold" cx="92" cy="115" r="5"/><circle class="orbit-dot" cx="419" cy="118" r="4"/>
+          <circle class="orbit-dot coral" cx="380" cy="294" r="6"/><circle class="orbit-dot" cx="175" cy="330" r="3"/>
+          <circle class="orbit-dot gold" cx="305" cy="49" r="3"/><circle class="orbit-dot" cx="229" cy="88" r="4"/>
+          <circle class="orbit-dot coral" cx="451" cy="211" r="3"/><circle class="orbit-dot" cx="95" cy="260" r="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="map">
+      <div class="wrap">
+        <div class="section-heading"><div class="number">01 / КАРТА</div><div><h2>Выбранные точки нашего маршрута</h2><p class="section-lede">Узлы отмечают темы, у которых уже есть обсуждения или чертежи в проекте. Нажми на точку, чтобы увидеть её связи и открыть материал.</p></div></div>
+        <div class="atlas-layout">
+          <div>
+            <div class="map-frame">
+              <div class="map-hint">Зорич · том 1 · маршрут анализа</div>
+              <svg class="constellation" viewBox="0 0 780 480" role="group" aria-label="Интерактивная карта тем математического анализа">
+                <path class="route" d="M105 120 C180 80 245 105 315 148 S440 195 520 205 S640 230 694 324"/>
+                <path class="route" d="M315 148 C305 222 250 273 212 350 S325 406 402 388 S525 340 590 300"/>
+                <path class="route" d="M520 205 C470 265 443 323 402 388"/>
+                <path class="route glow" d="M105 120 C180 80 245 105 315 148 S440 195 520 205 S640 230 694 324"/>
+                <g class="node" data-id="archimedes" tabindex="0" role="button" aria-label="Принцип Архимеда">
+                  <circle class="node-ring" cx="105" cy="120" r="18"/><circle class="node-core" cx="105" cy="120" r="4"/>
+                  <text class="node-label" x="105" y="155" text-anchor="middle">Архимедово</text><text class="node-caption" x="105" y="170" text-anchor="middle">СВОЙСТВО</text>
+                </g>
+                <g class="node" data-id="rationals" tabindex="0" role="button" aria-label="Плотность рациональных чисел">
+                  <circle class="node-ring" cx="315" cy="148" r="15"/><circle class="node-core" cx="315" cy="148" r="4"/>
+                  <text class="node-label" x="315" y="181" text-anchor="middle">Плотность ℚ</text>
+                </g>
+                <g class="node" data-id="bounds" tabindex="0" role="button" aria-label="Супремум и инфимум">
+                  <circle class="node-ring" cx="212" cy="350" r="20"/><circle class="node-core" cx="212" cy="350" r="5"/>
+                  <text class="node-label" x="212" y="386" text-anchor="middle">sup / inf</text><text class="node-caption" x="212" y="401" text-anchor="middle">ГРАНИ</text>
+                </g>
+                <g class="node" data-id="sequences" tabindex="0" role="button" aria-label="Последовательности">
+                  <circle class="node-ring" cx="520" cy="205" r="22"/><circle class="node-core" cx="520" cy="205" r="6"/>
+                  <text class="node-label" x="520" y="246" text-anchor="middle">Последовательности</text><text class="node-caption" x="520" y="261" text-anchor="middle">ТЕКУЩАЯ ТЕМА</text>
+                </g>
+                <g class="node" data-id="cauchy" tabindex="0" role="button" aria-label="Критерий Коши">
+                  <circle class="node-ring" cx="402" cy="388" r="17"/><circle class="node-core" cx="402" cy="388" r="4"/>
+                  <text class="node-label" x="402" y="423" text-anchor="middle">Критерий Коши</text>
+                </g>
+                <g class="node" data-id="subsequences" tabindex="0" role="button" aria-label="Подпоследовательности">
+                  <circle class="node-ring" cx="590" cy="300" r="18"/><circle class="node-core" cx="590" cy="300" r="4"/>
+                  <text class="node-label" x="590" y="335" text-anchor="middle">Подпоследовательности</text>
+                </g>
+                <g class="node" data-id="bw" tabindex="0" role="button" aria-label="Лемма Больцано—Вейерштрасса">
+                  <circle class="node-ring" cx="694" cy="324" r="16"/><circle class="node-core" cx="694" cy="324" r="4"/>
+                  <text class="node-label" x="694" y="357" text-anchor="middle">Больцано—</text><text class="node-label" x="694" y="373" text-anchor="middle">Вейерштрасс</text>
+                </g>
+                <g class="node current" data-id="limits" tabindex="0" role="button" aria-label="Верхний и нижний пределы">
+                  <circle class="node-ring" cx="655" cy="100" r="18"/><circle class="node-core" cx="655" cy="100" r="4"/>
+                  <text class="node-label" x="655" y="135" text-anchor="middle">lim inf / lim sup</text><text class="node-caption" x="655" y="150" text-anchor="middle">МЕСТО ОСТАНОВКИ</text>
+                </g>
+                <path class="route" d="M520 205 C590 172 626 145 655 100"/>
+              </svg>
+            </div>
+            <div class="map-legend"><span class="legend-item"><i class="legend-dot"></i> есть разбор или чертёж</span><span class="legend-item"><i class="legend-dot active"></i> текущая точка чтения</span><span class="legend-item"><i class="legend-line"></i> связь тем</span></div>
+          </div>
+          <aside class="inspector" aria-live="polite" aria-atomic="true">
+            <div class="inspector-kicker" id="detail-kicker">Выбери узел карты</div>
+            <h3 id="detail-title">Тема как маршрут</h3>
+            <div class="status" id="detail-status">Материалы проекта</div>
+            <p id="detail-text">Карта соединяет определения, доказательства и чертежи. Она показывает, какие темы уже появлялись в нашей работе; положение узла не оценивает уровень владения.</p>
+            <div class="inspector-links" id="detail-links"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="episode">
+      <div class="wrap">
+        <div class="section-heading"><div class="number">02 / ОДИН ЭПИЗОД</div><div><h2>Как выбрать подпоследовательность, уходящую вверх?</h2><p class="section-lede">В доказательстве важна не только идея, но и то, как из неё построить нужные индексы. Здесь можно проследить один конкретный пример из Зорича.</p></div></div>
+        <div class="case-card">
+          <div class="case-visual">
+            <svg id="sequence-chart" viewBox="0 0 760 380" role="img" aria-label="Последовательность x_n равно n в степени минус один в степени n; чётные члены выделяются как подпоследовательность, стремящаяся к бесконечности">
+              <line class="chart-axis" x1="62" y1="316" x2="735" y2="316"/><line class="chart-axis" x1="62" y1="36" x2="62" y2="316"/>
+              <line class="chart-grid" x1="62" y1="246" x2="735" y2="246"/><line class="chart-grid" x1="62" y1="176" x2="735" y2="176"/><line class="chart-grid" x1="62" y1="106" x2="735" y2="106"/>
+              <text class="chart-tick" x="28" y="320">0</text><text class="chart-tick" x="27" y="250">5</text><text class="chart-tick" x="20" y="180">10</text><text class="chart-tick" x="20" y="110">15</text>
+              <text class="chart-tick" x="725" y="340">n</text><text class="chart-tick" x="20" y="30">xₙ</text>
+              <g id="sequence-points"></g>
+            </svg>
+            <div class="chart-caption"><span>голубые — нечётные члены</span><span>светящиеся — выбранные чётные</span></div>
+          </div>
+          <div class="case-copy">
+            <div class="eyebrow">Зорич · т. 1 · гл. III · § 1 · пункт d</div>
+            <h3>Не угадывать члены — строить индексы.</h3>
+            <p>Возьмём пример из чертежа к лемме 2: <i>x<sub>n</sub> = n<sup>(−1)<sup>n</sup></sup></i>. Его чётные члены растут, а нечётные приближаются к нулю.</p>
+            <div class="formula-block">n<sub>k</sub> = 2k<br>x<sub>nₖ</sub> = x<sub>2k</sub> = 2k → +∞</div>
+            <p>Индекс <i>k</i> выбирает всё более дальний чётный член. Перемести регулятор, чтобы увидеть, как точка отбора движется по последовательности.</p>
+            <div class="k-control"><label for="k-slider">Шаг выбора k</label><output id="k-output" for="k-slider">k = 5 · nₖ = 10</output><input id="k-slider" type="range" min="1" max="10" value="5" step="1"></div>
+            <a href="../Diagrams/лемма-2-извлечение-подпоследовательности.svg">Открыть полный чертёж леммы ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-heading"><div class="number">03 / МЕТОД</div><div><h2>Каждая точка карты хранит четыре слоя</h2><p class="section-lede">Так устроен наш рабочий процесс: источник задаёт математическую ось, а каждый следующий слой помогает понять и сохранить идею.</p></div></div>
+        <div class="steps">
+          <article class="step"><div class="step-no">01 · ВОПРОС</div><h3>Затруднение</h3><p>Фиксируем, какой именно переход, термин или выбор индекса вызывает вопрос.</p></article>
+          <article class="step"><div class="step-no">02 · ИСТОЧНИК</div><h3>Текст Зорича</h3><p>Сверяем формулировки, обозначения и место в доказательстве по книге.</p></article>
+          <article class="step"><div class="step-no">03 · АРГУМЕНТ</div><h3>Логика хода</h3><p>Разбираем, что дано, что требуется и почему выбранный шаг ведёт к цели.</p></article>
+          <article class="step"><div class="step-no">04 · ОБРАЗ</div><h3>Чертёж и память</h3><p>Создаём схему, отмечаем её границы и сохраняем точку остановки в проекте.</p><a class="step-link" href="../Diagrams/README.md">Реестр чертежей ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap closing">
+        <div class="closing-art" aria-hidden="true"><i></i><i></i><i></i><span>∞</span></div>
+        <div class="closing-copy"><div class="eyebrow">Не только ответы</div><h2>Память проекта — это связи.</h2><p>Журналы удерживают место остановки. Профиль отделяет совместно разобранное от самостоятельно применённого. Чертежи показывают геометрию аргумента. Размышления сохраняют вопросы, которые выходят за рамки одной теоремы.</p><blockquote>Человек приносит вопрос, опыт и выбор направления. ИИ помогает найти структуру, объяснить ход и собрать материал в карту.</blockquote></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Интерактивный прототип · материалы из учебного проекта</span><span>Узлы показывают наличие работы, а не оценку знаний.</span></footer>
+
+  <script>
+    const topics = {
+      archimedes: { kicker: 'Основание анализа', title: 'Принцип Архимеда', status: 'Есть подробные чертежи', text: 'Кратные шаги h проходят за любую заданную точку x. В проекте рисунок отдельно показывает длину шага, остаток и первый кратный шаг за x.', links: [['Чертёж: шаги и клетка', '../Diagrams/принцип-архимеда-шаги-и-клетка.svg']] },
+      rationals: { kicker: 'Отрезки и сетки', title: 'Плотность ℚ', status: 'Разбиралось по Зоричу', text: 'Из принципа Архимеда строится рациональное число между любыми двумя различными действительными числами. Чертежи показывают, как размер шага выбирается по длине интервала.', links: [['Почему шаг меньше интервала', '../Diagrams/зачем-шаг-меньше-интервала.svg'], ['Два применения Архимеда', '../Diagrams/следствие-9-два-применения-архимеда.svg']] },
+      bounds: { kicker: 'Верхние и нижние грани', title: 'sup и inf', status: 'Есть разборы и схемы', text: 'В материалах разделены грань множества и точность приближения к ней. Рисунок сопровождает точное определение и отмечает, чего он сам не доказывает.', links: [['Критерии через δ', '../Diagrams/дельта-критерии-супремум-инфимум.svg'], ['Задача 2.216', '../Diagrams/задача-2-216-супремум-и-дельта.svg']] },
+      sequences: { kicker: 'Объекты на натуральных индексах', title: 'Последовательности', status: 'Тема продолжается', text: 'Сейчас чтение у Зорича дошло до верхнего и нижнего пределов. Последняя точка остановки — понять, почему рассматривают пределы хвостов и чем они отличаются от обычного предела.', links: [['Текущая точка чтения', '../learning_log.md'], ['Размышление об абстрактных понятиях', '../reflections/от-образа-к-абстрактному-понятию.md']] },
+      cauchy: { kicker: 'Критерий сходимости', title: 'Коши', status: 'Есть чертёж доказательства', text: 'Сходимость означает, что члены последовательности становятся близки к пределу. Критерий Коши переформулирует это через близость членов друг к другу.', links: [['Сходимость влечёт фундаментальность', '../Diagrams/сходимость-влечет-фундаментальность.svg']] },
+      subsequences: { kicker: 'Выбор индексов', title: 'Подпоследовательности', status: 'Разбирались совместно', text: 'Подпоследовательность сохраняет порядок индексов исходной последовательности. В одном из доказательств Зорич строит возрастающую последовательность индексов так, чтобы выбранные члены уходили сколь угодно далеко.', links: [['Лемма 2: извлечение подпоследовательности', '../Diagrams/лемма-2-извлечение-подпоследовательности.svg']] },
+      bw: { kicker: 'Компактность на прямой', title: 'Больцано—Вейерштрасс', status: 'Есть чертёж леммы', text: 'Для ограниченной последовательности можно извлечь сходящуюся подпоследовательность. Чертёж показывает конечный и бесконечный случаи доказательства.', links: [['Лемма и доказательство', '../Diagrams/лемма-Больцано-Вейерштрасса-подпоследовательность.svg']] },
+      limits: { kicker: 'Текущая остановка', title: 'lim inf и lim sup', status: 'Пока разбирается', text: 'На примере xₖ = k обсуждалось различие между inf всей последовательности и пределом inf хвостов. Смысл верхнего и нижнего пределов пока остаётся открытым вопросом.', links: [['Место остановки и следующий шаг', '../learning_log.md']] }
+    };
+    const mapNodes = [...document.querySelectorAll('.node')];
+    const detailKicker = document.querySelector('#detail-kicker');
+    const detailTitle = document.querySelector('#detail-title');
+    const detailStatus = document.querySelector('#detail-status');
+    const detailText = document.querySelector('#detail-text');
+    const detailLinks = document.querySelector('#detail-links');
+    function selectTopic(id) {
+      const item = topics[id];
+      if (!item) return;
+      mapNodes.forEach(node => node.classList.toggle('selected', node.dataset.id === id));
+      detailKicker.textContent = item.kicker;
+      detailTitle.textContent = item.title;
+      detailStatus.textContent = item.status;
+      detailText.textContent = item.text;
+      detailLinks.replaceChildren();
+      item.links.forEach(([label, href]) => {
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = `${label} ↗`;
+        detailLinks.append(link);
+      });
+    }
+    mapNodes.forEach(node => {
+      node.addEventListener('click', () => selectTopic(node.dataset.id));
+      node.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectTopic(node.dataset.id); }
+      });
+    });
+    selectTopic('sequences');
+
+    const pointsGroup = document.querySelector('#sequence-points');
+    const slider = document.querySelector('#k-slider');
+    const output = document.querySelector('#k-output');
+    const chartNS = 'http://www.w3.org/2000/svg';
+    const points = [];
+    for (let n = 1; n <= 20; n++) {
+      const x = 74 + (n - 1) * 32.8;
+      const value = n % 2 === 0 ? n : 1 / n;
+      const y = 316 - value * 14;
+      const circle = document.createElementNS(chartNS, 'circle');
+      circle.setAttribute('cx', x.toFixed(1));
+      circle.setAttribute('cy', y.toFixed(1));
+      circle.setAttribute('r', n % 2 === 0 ? '4.2' : '3.5');
+      circle.classList.add(n % 2 === 0 ? 'even-point' : 'odd-point');
+      circle.dataset.n = String(n);
+      pointsGroup.append(circle);
+      if (n % 2 === 0) {
+        const label = document.createElementNS(chartNS, 'text');
+        label.setAttribute('x', x.toFixed(1));
+        label.setAttribute('y', '337');
+        label.setAttribute('text-anchor', 'middle');
+        label.classList.add('chart-tick');
+        label.textContent = String(n);
+        pointsGroup.append(label);
+      }
+      points.push(circle);
+    }
+    const ring = document.createElementNS(chartNS, 'circle');
+    ring.classList.add('select-ring');
+    ring.setAttribute('r', '10');
+    pointsGroup.append(ring);
+    function selectK() {
+      const k = Number(slider.value);
+      const n = 2 * k;
+      const point = points.find(item => Number(item.dataset.n) === n);
+      points.filter(item => Number(item.dataset.n) % 2 === 0).forEach(item => item.classList.toggle('selected', Number(item.dataset.n) === n));
+      ring.setAttribute('cx', point.getAttribute('cx'));
+      ring.setAttribute('cy', point.getAttribute('cy'));
+      output.value = `k = ${k} · nₖ = ${n}`;
+      output.textContent = `k = ${k} · nₖ = ${n}`;
+    }
+    slider.addEventListener('input', selectK);
+    selectK();
+  </script>
+</body>
+</html>

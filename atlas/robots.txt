@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aasmyan87.github.io/Higher-Mathematics/sitemap.xml

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="790" viewBox="0 0 1100 790" role="img" aria-labelledby="title desc">
+  <title id="title">Критерий Коши сходимости ряда</title>
+  <desc id="desc">Показаны хвост ряда как разность частичных сумм и числовой пример для ряда 1/2 плюс 1/4 и так далее.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#1769aa"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #182230; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #475467; }
+      .head { font-size: 21px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 15px; fill: #475467; }
+      .formula { font-size: 22px; font-family: "Cambria Math", "Times New Roman", serif; }
+      .axis { stroke: #344054; stroke-width: 2.5; }
+      .tick { stroke: #344054; stroke-width: 1.5; }
+      .panel { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1100" height="790" fill="#f8fafc"/>
+  <text x="48" y="52" class="title">Критерий Коши сходимости ряда</text>
+  <text x="48" y="82" class="subtitle">Хвост ряда должен быть малым при любых достаточно поздних границах блока.</text>
+
+  <rect x="42" y="105" width="1016" height="142" rx="14" fill="#eef6ff" stroke="#84c5f4" stroke-width="1.5"/>
+  <text x="66" y="137" class="head">Формулировка Зорича</text>
+  <text x="66" y="174" class="formula">∀ ε &gt; 0  ∃ N  ∀ m ≥ n &gt; N:</text>
+  <text x="66" y="211" class="formula">|aₙ + aₙ₊₁ + ··· + aₘ| = |Sₘ − Sₙ₋₁| &lt; ε</text>
+  <text x="716" y="173" class="small">Sₖ = a₁ + ··· + aₖ</text>
+  <text x="716" y="199" class="small">Любые m и n за порогом N.</text>
+
+  <rect x="42" y="268" width="1016" height="202" rx="14" class="panel"/>
+  <text x="66" y="304" class="head">Пример: ряд 1/2 + 1/4 + 1/8 + ···</text>
+  <text x="66" y="338" class="body">Возьмём ε = 0,1 и N = 4. Для n = 5, m = 7 выбранный хвост равен</text>
+  <text x="66" y="373" class="formula">a₅ + a₆ + a₇ = 1/32 + 1/64 + 1/128 = 7/128 ≈ 0,0547 &lt; 0,1.</text>
+  <text x="66" y="410" class="body">В общем случае при n &gt; 4:  |aₙ + ··· + aₘ| &lt; 2⁻⁽ⁿ⁻¹⁾ ≤ 1/16 &lt; 0,1.</text>
+  <text x="66" y="445" class="small">Именно оценка для всех m ≥ n &gt; N, а не одна удачная пара, проверяет критерий.</text>
+
+  <rect x="42" y="492" width="1016" height="250" rx="14" class="panel"/>
+  <text x="66" y="528" class="head">Те же числа на прямой: S₄ = 15/16 и S₇ = 127/128</text>
+  <text x="66" y="556" class="small">Для пары n = 5, m = 7 хвост S₇ − S₄ — расстояние между отмеченными точками.</text>
+
+  <!-- epsilon-neighborhood of S4: [0.8375, 1.0375] on the displayed scale -->
+  <rect x="169" y="604" width="677" height="42" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="177" y="596" class="small">ε-окрестность S₄: (S₄ − 0,1; S₄ + 0,1)</text>
+  <line x1="112" y1="625" x2="961" y2="625" class="axis" marker-end="url(#arrow)"/>
+  <line x1="112" y1="615" x2="112" y2="636" class="tick"/>
+  <line x1="282" y1="615" x2="282" y2="636" class="tick"/>
+  <line x1="452" y1="615" x2="452" y2="636" class="tick"/>
+  <line x1="622" y1="615" x2="622" y2="636" class="tick"/>
+  <line x1="792" y1="615" x2="792" y2="636" class="tick"/>
+  <line x1="961" y1="615" x2="961" y2="636" class="tick"/>
+  <text x="92" y="669" class="small">0,8</text>
+  <text x="261" y="669" class="small">0,85</text>
+  <text x="434" y="669" class="small">0,9</text>
+  <text x="603" y="669" class="small">0,95</text>
+  <text x="780" y="669" class="small">1,0</text>
+  <text x="940" y="669" class="small">1,05</text>
+
+  <!-- points: S4=.9375 at x=579.5; S7=.9921875 at x=765.5 -->
+  <line x1="579.5" y1="609" x2="579.5" y2="641" stroke="#b54708" stroke-width="3"/>
+  <circle cx="579.5" cy="625" r="8" fill="#b54708"/>
+  <line x1="765.5" y1="609" x2="765.5" y2="641" stroke="#1769aa" stroke-width="3"/>
+  <circle cx="765.5" cy="625" r="8" fill="#1769aa"/>
+  <text x="520" y="700" class="small" fill="#b54708">S₄ = 0,9375</text>
+  <text x="720" y="700" class="small" fill="#1769aa">S₇ = 0,9921875</text>
+  <line x1="586" y1="579" x2="758" y2="579" stroke="#1769aa" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <line x1="758" y1="579" x2="586" y2="579" stroke="#1769aa" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="600" y="574" class="small">7/128 ≈ 0,0547</text>
+  <text x="66" y="727" class="small">Схема показывает числовой пример; общий критерий требует оценки каждого хвоста с n &gt; N.</text>
+</svg>

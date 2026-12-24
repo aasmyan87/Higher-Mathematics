@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26364a"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #203047; }
+      .title { font-size: 27px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 15px; }
+      .math { font-family: "Cambria Math", "Times New Roman", serif; font-size: 20px; }
+    </style>
+  </defs>
+  <rect width="1000" height="640" fill="#fff"/>
+  <text x="54" y="55" class="title">Теорема 5 (Вейерштрасс): ограниченная сверху</text>
+  <text x="54" y="88" class="body">неубывающая последовательность сходится, и её предел равен sup {xₙ}.</text>
+
+  <rect x="120" y="150" width="780" height="170" fill="#eaf4ff"/>
+  <line x1="120" y1="150" x2="900" y2="150" stroke="#3478b8" stroke-width="2.5"/>
+  <line x1="120" y1="320" x2="900" y2="320" stroke="#91a8bd" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="130" y="140" class="math" fill="#24659d">s = sup {xₙ} = 2</text>
+  <text x="130" y="313" class="math">s − ε = 1,7</text>
+  <text x="704" y="238" class="small" fill="#24659d">ε-полоса: (s−ε, s]</text>
+
+  <line x1="120" y1="510" x2="920" y2="510" stroke="#26364a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="120" y1="510" x2="120" y2="132" stroke="#26364a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="923" y="518" class="math">n</text>
+  <text x="95" y="135" class="math">xₙ</text>
+
+  <line x1="430" y1="155" x2="430" y2="510" stroke="#b76b20" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="413" y="540" class="math" fill="#9a5719">N=4</text>
+  <text x="390" y="180" class="small" fill="#9a5719">после N все члены в ε-полосе</text>
+
+  <polyline points="160,490 250,405 340,348 430,305 520,274 610,250 700,231 790,216 880,203"
+            fill="none" stroke="#385f8c" stroke-width="2.5"/>
+  <g fill="#385f8c" stroke="#fff" stroke-width="2">
+    <circle cx="160" cy="490" r="6"/><circle cx="250" cy="405" r="6"/><circle cx="340" cy="348" r="6"/>
+    <circle cx="430" cy="305" r="6"/><circle cx="520" cy="274" r="6"/><circle cx="610" cy="250" r="6"/>
+    <circle cx="700" cy="231" r="6"/><circle cx="790" cy="216" r="6"/><circle cx="880" cy="203" r="6"/>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="160" y="535">1</text><text x="250" y="535">2</text><text x="340" y="535">3</text>
+    <text x="430" y="535">4</text><text x="520" y="535">5</text><text x="610" y="535">6</text>
+    <text x="700" y="535">7</text><text x="790" y="535">8</text><text x="880" y="535">9</text>
+  </g>
+  <path d="M 351 328 L 351 320 L 900 320" fill="none" stroke="#b76b20" stroke-width="1.7"/>
+  <text x="54" y="580" class="math">xₙ = 2 − 1/n,  s = 2,  ε = 0,3; при N=4: n&gt;N ⇒ 1,7 &lt; xₙ ≤ 2.</text>
+  <text x="54" y="612" class="small">Иллюстрирует ключевой шаг доказательства: из определения супремума выбирается xₙ&gt;s−ε,</text>
+  <text x="54" y="632" class="small">а неубывание удерживает все последующие члены между xₙ и s. Пример сам по себе теорему не доказывает.</text>
+</svg>
